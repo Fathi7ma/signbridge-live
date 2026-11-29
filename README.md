@@ -1,35 +1,45 @@
 # SignBridge Live
 
-SignBridge Live is a two-way counter communication tool for deaf and hard-of-hearing customers.
+SignBridge Live is a two-way counter communication tool for deaf and hard-of-hearing customers. It helps staff share clear instructions and lets customers respond in a way that is visible, readable, and optionally audible.
 
-It gives staff a clear way to share instructions and gives customers quick, visible ways to respond.
+## 1. Description of the Problem Statement
 
-## What to evaluate
+Many everyday interactions happen at service counters: clinics, banks, food stalls, government offices, and shops. Staff often communicate by speaking quickly, pointing, or repeating the same sentence. For a deaf or hard-of-hearing customer, this can make important information inaccessible or easy to misunderstand.
 
-### 1. Clear staff messages
+The details that get lost are often the details that matter most: prices, medicine instructions, waiting times, queue numbers, allergens, locations, and warnings. Asking staff to write everything down can be slow, inconsistent, or difficult to read. The customer also needs a practical way to reply, ask for repetition, or communicate an allergy or other need.
 
-Staff can type a message or use the microphone. With Gemini connected, the app organizes the message into readable steps and can highlight one important detail.
+This project addresses the gap between a spoken counter interaction and a clear, two-way written conversation. It matters because a small misunderstanding at a counter can create stress, delay service, or cause a safety problem. The solution is designed for short, real-world interactions where clarity and trust are more important than a polished AI summary.
 
-The app verifies the AI response against the original message. It rejects changed numbers, missing warnings, reordered instructions, and invented details.
+## 2. Description of the Solution and Key Features
 
-If Gemini is unavailable, the customer still sees the complete original message. The app never invents a price, dosage, waiting time, or counter number.
+The staff member types a message or uses microphone input. The customer sees the message in a high-contrast customer panel and can choose a quick reply or write a custom reply. Replies remain visible and can also be read aloud by the browser.
 
-### 2. Customer replies
+When Gemini is connected, the server asks Gemini to organize the staff message into readable parts. The app then validates the response against the original text before showing it. If Gemini changes a number, drops a warning, reorders instructions, invents a detail, times out, or fails, the app shows the complete original wording instead.
 
-The customer can:
+### Key Feature 1 — Verified Gemini message organization
 
-- Choose a quick reply.
-- Write a custom reply.
-- Hear the reply read aloud when browser speech is available.
-- Mute or replay the audio.
+Judges should test messages containing prices, dosages, waiting times, counters, negations, questions, and allergens. Gemini can improve readability, but every original word must remain in order. The validation layer rejects unsafe or invented content. The customer view also keeps the original staff message available.
 
-Reply text remains visible even when audio is unavailable.
+### Key Feature 2 — Two-way accessible counter conversation
 
-### 3. Separate customer screen
+Judges should test quick replies, custom replies, mute, replay, and the separate customer screen. Staff can open a synchronized customer window for a second monitor. Messages, replies, mute state, and resets are synchronized in the same browser session. The customer can continue using the app when speech synthesis is unavailable because the reply is always shown as text.
 
-Select **Open customer screen** to open a second display window. Keep both windows in the same browser profile and on the same computer. Messages, replies, mute state, and resets stay synchronized.
+### Technologies
 
-## Quick start
+- Next.js and React with TypeScript
+- Google Gemini API through the official `@google/genai` SDK
+- Google AI Studio for Gemini API key and project setup
+- Browser Web Speech APIs for microphone input and optional speech output
+- `BroadcastChannel` for the synchronized customer display
+- Node.js API route with input validation, timeouts, response validation, and rate limits
+
+## 3. Uniqueness of the Solution
+
+The creative approach is to make AI optional and accountable. Many AI interfaces assume the generated answer is correct. SignBridge Live treats the staff’s original message as authoritative and uses Gemini only to improve its layout. A generated card is accepted only when it can be reconstructed from the original wording. Otherwise, the safe original message is shown immediately.
+
+The interaction is also designed around both sides of the counter. The staff member gets voice and text input; the customer gets a readable message, quick replies, custom replies, and optional audio. This makes the product useful even when the AI, microphone, or speech voice is unavailable.
+
+## 4. Quick Start
 
 Requires Node.js 22+ and npm.
 
@@ -47,14 +57,14 @@ Gemini is optional. To enable it, either:
 
 The app works in original-text mode without a key.
 
-## Suggested demo
+## 5. Suggested Judge Demo
 
 1. Choose **Clinic**, **Hawker**, or **Bank**.
 2. Enter a message containing a number, price, warning, or waiting time.
-3. Select **Show message** and read the customer view.
+3. Select **Show message** and inspect the customer view.
 4. Try a quick reply and a custom reply.
 5. Open the separate customer screen if a second monitor is available.
-6. Turn Gemini off or use an unavailable key to show the safe original-text fallback.
+6. Turn Gemini off or use an unavailable key to demonstrate the safe original-text fallback.
 
 Useful examples:
 
@@ -70,7 +80,7 @@ Please wait 45 minutes at Counter 9. Do not join the queue at Counter 2.
 This curry mee contains prawns and peanuts. We cannot remove them.
 ```
 
-## Verification
+## 6. Verification
 
 Run the project checks before submission:
 
@@ -80,9 +90,9 @@ npm test
 npm run build
 ```
 
-The automated suite covers card safety, original-word preservation, API fallback and rate limits, customer display synchronization, speech playback states, and malformed Gemini responses.
+The automated suite covers original-word preservation, card safety, API fallback and rate limits, customer display synchronization, speech playback states, and malformed Gemini responses.
 
-## Important notes
+## 7. Privacy and Limitations
 
 - Gemini organizes wording; it does not translate sign language or provide medical or financial advice.
 - Voice input depends on browser speech-recognition support and microphone permission.
