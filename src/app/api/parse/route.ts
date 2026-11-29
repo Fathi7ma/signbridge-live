@@ -5,6 +5,7 @@ import type { ScenarioId } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 25;
 
 const MODEL = process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
 const scenarios: ScenarioId[] = ["clinic", "hawker", "bank"];
