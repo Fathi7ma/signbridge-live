@@ -1,0 +1,55 @@
+[a] Skip to message input
+[span] SignBridge Live
+[small] Clear messages at every counter
+[span] Gemini key ready · not verified
+[span] Open customer screen
+[span] New conversation
+[span] Staff view
+[h1] Start a conversation
+[p] Type or speak your message. The customer can read it and reply.
+[legend] Where are you helping?
+[button] Clinic & Pharmacy
+[button] Hawker & Cafe
+[button] Bank & Counter
+[label] Your message to the customer
+[span] / 5,000
+[p] Check names, numbers, and voice transcripts before sharing.
+[button] Use microphone
+[label] Voice language
+[option] English (Malaysia)
+[option] Bahasa Melayu
+[option] Mandarin Chinese
+[button] Show message
+[summary] Try an example
+[p] Sample text only. Choose one, check it, then press “Show message”.
+[span] Antibiotic Dosage
+[small] Take one yellow pill two times a day after food for five days. Drink plenty of water and come back if the fever does not go down.
+[span] Counter Payment
+[small] Your total consultation and medicine fee is RM 35.50. Please wait at Seat 4 and collect your receipt at Counter 2.
+[span] Allergy Check
+[small] Before I prescribe this painkiller, do you have any drug allergies, especially to penicillin or aspirin?
+[summary] Conversation
+[span] messages
+[p] No messages yet. Your conversation starts when you share a message.
+[p] Up to 100 recent messages, kept only while this page is open. Start a new conversation to clear them.
+[p] No recording or conversation is saved by this app.
+[span] For the customer
+[h2] Your side of the conversation
+[h3] Ready when you are.
+[p] The staff member’s message will appear here. You can read it at your own pace, then tap a reply.
+[h3] What would you like to say?
+[span] Replies are available after a staff message
+[span] Yes, I understand
+[small] Confirm & proceed
+[span] Please repeat slowly
+[small] Need clearer explanation
+[span] I have a drug allergy
+[small] Important medical alert
+[span] How much is the total?
+[small] Ask for price
+[span] Where do I wait?
+[small] Ask for directions
+[span] Need medical cert (MC)
+[small] Request document
+[label] Or write your own reply
+[span] Speak reply

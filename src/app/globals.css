@@ -136,9 +136,8 @@ label, legend { font-weight: 650; font-size: .9rem; }
 .key-detail > strong { display: block; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 650; color: var(--teal-dark); overflow-wrap: anywhere; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .verbatim-message { color: var(--reading-ink); font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.55; margin-top: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .instruction-steps { list-style: decimal; padding-left: 1.4em; margin: 22px 0 0; display: grid; gap: 17px; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.6; }
-.instruction-steps li { padding-left: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.instruction-steps li { padding-left: 8px; overflow-wrap: anywhere; white-space: pre-wrap; color: var(--reading-ink); }
 .instruction-steps li::marker { color: var(--teal-dark); font-weight: 600; }
-.instruction-steps li { color: var(--reading-ink); }
 .original-message { margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--reading-line); color: var(--reading-muted); font-size: .9rem; }
 .original-message summary { min-height: 36px; }
 .original-message p { padding-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }

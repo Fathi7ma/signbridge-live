@@ -1,0 +1,13 @@
+import { chromium } from '/Users/fathimayunus/.cache/codex-runtimes/codex-runtime-install-u68ENq/payload/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import { mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const root=fileURLToPath(new URL('./',import.meta.url));
+await mkdir(new URL('./assets/', import.meta.url), {recursive:true});
+const b=await chromium.launch({headless:true,executablePath:'/Users/fathimayunus/.cache/hyperframes/chrome/chrome-headless-shell/mac_arm-158.0.8127.88/chrome-headless-shell-mac-arm64/chrome-headless-shell',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
+await p.route('**/api/parse',r=>r.request().method()==='POST'?r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({source:'original',fallback:true})}):r.continue());
+await p.goto('http://127.0.0.1:3000',{waitUntil:'domcontentloaded'});
+await p.screenshot({path:root+'assets/real01.png'});
+await p.getByRole('button',{name:'Try an example'}).click(); await p.getByRole('button',{name:/Counter Payment/}).click(); await p.screenshot({path:root+'assets/real02.png'});
+await p.getByRole('button',{name:'Show message'}).click(); await p.getByText('Message from staff',{exact:true}).waitFor({timeout:10000}); await p.screenshot({path:root+'assets/real03.png'});
+await p.getByRole('button',{name:/Please repeat slowly/}).click(); await p.screenshot({path:root+'assets/real04.png'}); await b.close();

@@ -32,8 +32,8 @@ export function CustomerPanel({ state, onReply, onReplay, disconnected = false }
     <section className="customer-panel" aria-labelledby={headingId}>
       <div className="customer-heading-row">
         <div>
-          <span className="section-label">For the customer</span>
-          <h2 id={headingId}>Your side of the conversation</h2>
+          <span className="section-label">Customer view</span>
+          <h2 id={headingId}>Message from staff</h2>
         </div>
         <MessageCircle size={25} aria-hidden="true" />
       </div>
@@ -48,7 +48,7 @@ export function CustomerPanel({ state, onReply, onReplay, disconnected = false }
         ) : card ? (
           <article className={`instruction instruction-${card.urgency}`}>
             <div className="instruction-topline">
-              <span className="source-label">{source === "gemini" ? "Organized with Gemini · original words preserved" : "Original message · AI not used"}</span>
+              <span className="source-label">{source === "gemini" ? "Organized for reading · original wording preserved" : "Staff wording · shown in full"}</span>
               <Icon size={27} aria-hidden="true" />
             </div>
             <h3 dir="auto">{card.headline}</h3>

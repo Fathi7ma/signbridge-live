@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "historyId": "0b007154-9a91-4a90-9a66-6e15412f1ddf",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "assets/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "capture/BLOCKED.md": {
+      "hash": "d62d2be5987f8e51d2ca12b7475f48838d174f1b6be74dcf8fa210e97c15eaae",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/d6/d62d2be5987f8e51d2ca12b7475f48838d174f1b6be74dcf8fa210e97c15eaae"
+    },
+    "capture/extracted/response.json": {
+      "hash": "5712fc19e10a15f4e4725fa44a62b28551f4b62eee13cf0689174fe33d9ec45e",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/57/5712fc19e10a15f4e4725fa44a62b28551f4b62eee13cf0689174fe33d9ec45e"
+    },
+    "capture.mjs": {
+      "hash": "74e551990426d25707457091dbcae4738a21af9322188da09579557fcedadfe0",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/74/74e551990426d25707457091dbcae4738a21af9322188da09579557fcedadfe0"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "0e23feb5a01ec333bc637318e68f365990699dab85558b7860cb4945d9728f1e",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/0e/0e23feb5a01ec333bc637318e68f365990699dab85558b7860cb4945d9728f1e"
+    },
+    "meta.json": {
+      "hash": "930b330aed173e1a6b987732dedc409d65b2e085e036a33e392f99e33c7f2dc6",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/93/930b330aed173e1a6b987732dedc409d65b2e085e036a33e392f99e33c7f2dc6"
+    },
+    "package.json": {
+      "hash": "ec8ce44bce84961f68d2e4db215de86526e3093dc064ac40552e7c37f7a825b7",
+      "content": "/Users/fathimayunus/.cache/hyperframes/history/0b007154-9a91-4a90-9a66-6e15412f1ddf/blobs/ec/ec8ce44bce84961f68d2e4db215de86526e3093dc064ac40552e7c37f7a825b7"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "e4a1f662-d48a-4928-838f-18e0d2d8686e",
+      "completedAt": 1795951717427,
+      "output": "/Users/fathimayunus/Desktop/signbridge-live/submission-video/SignBridgeLive_Submission.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SignBridge Live — Two-Way Visual Communication Bridge",
+  title: "SignBridge Live — Clear counter conversations",
   description:
-    "Real-time counter communication bridge between hearing staff and deaf or hard-of-hearing customers, powered by Google Gemini.",
+    "Two-way written communication for staff and Deaf or hard-of-hearing customers at clinics, banks, food stalls, and service counters.",
 };
 
 export default function RootLayout({

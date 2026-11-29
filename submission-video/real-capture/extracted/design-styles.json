@@ -1,0 +1,231 @@
+{
+  "typography": [
+    {
+      "role": "heading",
+      "fontFamily": "Avenir Next",
+      "fontSize": "36.8px",
+      "fontWeight": "600",
+      "lineHeight": "44.16px",
+      "letterSpacing": "normal",
+      "color": "#FFFFFF",
+      "sampleText": "Ready when you are."
+    },
+    {
+      "role": "display",
+      "fontFamily": "Avenir Next",
+      "fontSize": "33.6px",
+      "fontWeight": "650",
+      "lineHeight": "40.32px",
+      "letterSpacing": "normal",
+      "color": "#18313C",
+      "sampleText": "Start a conversation"
+    },
+    {
+      "role": "heading-2",
+      "fontFamily": "Avenir Next",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "#E6EFF2",
+      "sampleText": "Your side of the conversation"
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "Avenir Next",
+      "fontSize": "16px",
+      "fontWeight": "650",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "#FFFFFF",
+      "sampleText": "What would you like to say?"
+    },
+    {
+      "role": "body",
+      "fontFamily": "Avenir Next",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "27.2px",
+      "letterSpacing": "normal",
+      "color": "#C3D5DC",
+      "sampleText": "The staff member’s message will appear here. You can read it"
+    },
+    {
+      "role": "label",
+      "fontFamily": "Avenir Next",
+      "fontSize": "14.4px",
+      "fontWeight": "650",
+      "lineHeight": "21.6px",
+      "letterSpacing": "normal",
+      "color": "#18313C",
+      "sampleText": "Your message to the customer"
+    },
+    {
+      "role": "body-small",
+      "fontFamily": "Avenir Next",
+      "fontSize": "11.68px",
+      "fontWeight": "400",
+      "lineHeight": "16.352px",
+      "letterSpacing": "normal",
+      "color": "#C8DCE3",
+      "sampleText": "Confirm & proceed"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      18,
+      20,
+      32
+    ],
+    "baseUnit": 4
+  },
+  "radius": [
+    "8px"
+  ],
+  "shadows": [],
+  "buttons": [
+    {
+      "label": "Gemini key ready · not verified",
+      "background": "#FFF7E4",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#66501E",
+      "padding": "10px 14px",
+      "borderRadius": "8px",
+      "border": "1px solid rgba(0, 0, 0, 0)",
+      "boxShadow": "none",
+      "fontSize": "13.6px",
+      "fontWeight": "650",
+      "height": "44px"
+    },
+    {
+      "label": "Open customer screen",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#18313C",
+      "padding": "10px 14px",
+      "borderRadius": "0px",
+      "border": "1px solid rgb(216, 226, 229)",
+      "boxShadow": "none",
+      "fontSize": "13.6px",
+      "fontWeight": "650",
+      "height": "44px"
+    },
+    {
+      "label": "button",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#18313C",
+      "padding": "10px",
+      "borderRadius": "8px",
+      "border": "1px solid rgb(216, 226, 229)",
+      "boxShadow": "none",
+      "fontSize": "13.6px",
+      "fontWeight": "650",
+      "height": "44px"
+    },
+    {
+      "label": "Clinic & Pharmacy",
+      "background": "#F0F7F5",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#07564C",
+      "padding": "11px 6px",
+      "borderRadius": "0px",
+      "border": "",
+      "boxShadow": "none",
+      "fontSize": "12.8px",
+      "fontWeight": "600",
+      "height": "44.1875px"
+    },
+    {
+      "label": "Hawker & Cafe",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#526773",
+      "padding": "11px 6px",
+      "borderRadius": "0px",
+      "border": "",
+      "boxShadow": "none",
+      "fontSize": "12.8px",
+      "fontWeight": "600",
+      "height": "44.1875px"
+    },
+    {
+      "label": "Use microphone",
+      "background": "#F7F9FA",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#18313C",
+      "padding": "10px 14px",
+      "borderRadius": "8px",
+      "border": "1px solid rgb(216, 226, 229)",
+      "boxShadow": "none",
+      "fontSize": "13.6px",
+      "fontWeight": "650",
+      "height": "44px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#18313C",
+      "padding": "32px",
+      "borderRadius": "0px",
+      "border": "0px solid rgb(24, 49, 60)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "913.188px"
+    },
+    {
+      "label": "card",
+      "background": "#123342",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "32px",
+      "borderRadius": "0px",
+      "border": "0px solid rgb(255, 255, 255)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "913.188px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "#FFFFFF",
+    "backgroundImage": "",
+    "backdropFilter": "",
+    "color": "#18313C",
+    "padding": "18px 30px",
+    "borderRadius": "0px",
+    "border": "",
+    "boxShadow": "none",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "height": "90px"
+  },
+  "chips": [],
+  "statCells": [],
+  "tabs": [],
+  "backgrounds": [],
+  "glass": []
+}
