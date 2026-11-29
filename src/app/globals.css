@@ -8,8 +8,11 @@
   --teal: #0b6e61;
   --teal-dark: #07564c;
   --customer: #123342;
-  --customer-raised: #204552;
   --customer-muted: #c3d5dc;
+  --reading-surface: #f7faf8;
+  --reading-ink: #18313c;
+  --reading-muted: #4d626a;
+  --reading-line: #d6e2df;
 }
 
 * { box-sizing: border-box; }
@@ -35,7 +38,7 @@ label, legend { font-weight: 650; font-size: .9rem; }
 .app-shell { min-height: 100svh; }
 .app-header { min-height: 90px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid var(--line); padding: 18px 30px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--teal); flex-shrink: 0; }
-.brand span { color: var(--ink); font-weight: 750; font-size: 1.15rem; letter-spacing: -.03em; display: block; }
+.brand span { color: var(--ink); font-weight: 650; font-size: 1.15rem; display: block; }
 .brand small { display: block; font-size: .78rem; color: var(--muted); }
 .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .button, .connection-button, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 10px 14px; font-size: .85rem; font-weight: 650; text-decoration: none; border: 1px solid transparent; line-height: 1.35; }
@@ -52,6 +55,7 @@ label, legend { font-weight: 650; font-size: .9rem; }
 .connection-settings p { font-size: .88rem; max-width: 68ch; }
 .connection-settings .privacy-note { margin-top: 8px; color: #435e61; font-size: .78rem; }
 .connection-settings form label { display: block; margin-bottom: 6px; }
+.connection-settings .key-feedback { margin-top: 10px; padding: 9px 11px; border-radius: 7px; background: #dff1eb; color: #07594e; font-size: .82rem; font-weight: 600; }
 .key-input-row { display: flex; gap: 8px; }
 .key-input-row input { flex: 1; width: 0; }
 .small-note { display: block; color: var(--muted); font-size: .78rem; line-height: 1.5; margin-top: 8px; }
@@ -59,7 +63,7 @@ label, legend { font-weight: 650; font-size: .9rem; }
 .workspace { display: grid; grid-template-columns: minmax(330px, .88fr) minmax(0, 1.12fr); max-width: 1660px; margin: 0 auto; align-items: stretch; }
 .staff-panel { padding: 32px; background: #fff; min-width: 0; }
 .section-label { display: block; font-size: .85rem; font-weight: 650; color: var(--teal); margin-bottom: 7px; }
-.staff-heading h1 { font-size: clamp(1.65rem, 2.1vw, 2.1rem); line-height: 1.2; font-weight: 750; letter-spacing: -.04em; }
+.staff-heading h1 { font-size: clamp(1.65rem, 2.1vw, 2.1rem); line-height: 1.2; font-weight: 650; }
 .staff-heading > p { font-size: .9rem; color: var(--muted); margin-top: 10px; max-width: 49ch; }
 .scenario-field { border: 0; padding: 0; margin: 27px 0; min-width: 0; }
 .scenario-field legend { margin-bottom: 9px; padding: 0; }
@@ -118,26 +122,28 @@ label, legend { font-weight: 650; font-size: .9rem; }
 .message-region { min-width: 0; }
 .customer-empty { min-height: 310px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 15px; max-width: 450px; padding: 35px 0; }
 .customer-empty > svg { color: #a6d7cc; }
-.customer-empty h3 { font-size: clamp(1.7rem, 2.5vw, 2.3rem); font-weight: 650; line-height: 1.2; letter-spacing: -.03em; }
+.customer-empty h3 { font-size: clamp(1.7rem, 2.5vw, 2.3rem); font-weight: 600; line-height: 1.2; }
 .customer-empty p { font-size: 1rem; line-height: 1.7; color: var(--customer-muted); }
-.instruction { padding: 28px 0; }
+.instruction { margin: 24px 0 28px; padding: 24px; color: var(--reading-ink); background: var(--reading-surface); border: 1px solid var(--reading-line); border-radius: 14px; }
 .instruction-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 12px; }
-.source-label { display: block; color: #c8dce3; font-size: .8rem; line-height: 1.6; }
-.instruction-topline svg { color: #b1e4d5; }
-.instruction h3 { font-weight: 700; font-size: clamp(1.65rem, 2.3vw, 2.15rem); line-height: 1.23; letter-spacing: -.025em; overflow-wrap: anywhere; }
-.urgency-label { display: flex; align-items: center; gap: 8px; margin-top: 13px; font-weight: 600; color: #ffe1a4; font-size: .9rem; }
-.instruction-urgent .urgency-label { color: #ffb9ad; }
-.key-detail { border-top: 1px solid #42606d; border-bottom: 1px solid #42606d; padding: 18px 0; margin-top: 20px; }
-.key-detail > span { display: block; font-size: .85rem; color: var(--customer-muted); margin-bottom: 4px; }
-.key-detail > strong { display: block; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: #ffde9b; overflow-wrap: anywhere; line-height: 1.25; }
-.verbatim-message { font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.65; margin-top: 23px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.source-label { display: block; color: var(--reading-muted); font-size: .84rem; line-height: 1.5; }
+.instruction-topline svg { color: var(--teal-dark); }
+.instruction h3 { font-weight: 600; font-size: clamp(1.65rem, 2.3vw, 2.15rem); line-height: 1.23; overflow-wrap: anywhere; }
+.urgency-label { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin-top: 13px; padding: 8px 10px; border-radius: 8px; background: #fff1d5; color: #68420b; font-weight: 600; font-size: .9rem; }
+.instruction-urgent .urgency-label { background: #fbe9e5; color: #7a2c22; }
+.key-detail { border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; background: #e9f2ef; padding: 12px 16px; margin-top: 20px; }
+.key-detail > span { display: block; font-size: .85rem; color: var(--reading-muted); margin-bottom: 4px; }
+.key-detail > strong { display: block; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 650; color: var(--teal-dark); overflow-wrap: anywhere; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.verbatim-message { color: var(--reading-ink); font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.55; margin-top: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .instruction-steps { list-style: decimal; padding-left: 1.4em; margin: 22px 0 0; display: grid; gap: 17px; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.6; }
 .instruction-steps li { padding-left: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
-.instruction-steps li::marker { color: #a9d9ce; font-weight: 600; }
-.original-message { margin-top: 20px; padding-top: 13px; border-top: 1px solid #42606d; color: var(--customer-muted); font-size: .85rem; }
+.instruction-steps li::marker { color: var(--teal-dark); font-weight: 600; }
+.instruction-steps li { color: var(--reading-ink); }
+.original-message { margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--reading-line); color: var(--reading-muted); font-size: .9rem; }
 .original-message summary { min-height: 36px; }
 .original-message p { padding-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.message-language { font-size: .78rem; color: var(--customer-muted); margin-top: 20px; }
+.original-message summary:focus-visible { outline-color: var(--teal); }
+.message-language { font-size: .82rem; color: var(--reading-muted); margin-top: 20px; }
 .customer-replies { border-top: 1px solid #42606d; padding-top: 23px; }
 .reply-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px; margin-bottom: 15px; }
 .reply-heading h3 { font-weight: 650; font-size: 1rem; }
@@ -192,7 +198,8 @@ label, legend { font-weight: 650; font-size: .9rem; }
   .staff-panel { padding: 28px 24px; }
   .customer-panel { padding: 28px 24px; }
   .customer-empty { min-height: 260px; }
-  .mobile-customer-link { display: flex; align-items: center; gap: 8px; color: var(--teal-dark); font-size: .85rem; font-weight: 650; margin-top: 16px; min-height: 40px; }
+  .mobile-customer-link { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: var(--teal); border-radius: 8px; padding: 0 14px; font-size: .9rem; font-weight: 600; margin-top: 16px; min-height: 48px; text-decoration: none; }
+  .mobile-customer-link:hover { background: var(--teal-dark); }
   .reply-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .staff-heading h1 { font-size: 1.9rem; }
 }

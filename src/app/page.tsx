@@ -32,6 +32,7 @@ export default function SignBridgeDesktop() {
   const [serverConfigured, setServerConfigured] = useState<boolean | null>(null);
   const [connectionError, setConnectionError] = useState(false);
   const [verified, setVerified] = useState(false);
+  const [keyFeedback, setKeyFeedback] = useState("");
   const [isMuted, setIsMuted] = useState(false);
   const [lastReply, setLastReply] = useState<ReplyFeedback | null>(null);
   const [activeCard, setActiveCard] = useState<VisualActionCard | null>(null);
@@ -196,7 +197,7 @@ export default function SignBridgeDesktop() {
     const controller = new AbortController();
     requestRef.current = controller;
     const scenario = selectedScenario;
-    setIsProcessing(true); setError(""); setNotice(""); setActiveCard(null); setLastReply(null);
+    setIsProcessing(true); setError(""); setNotice(""); setKeyFeedback(""); setActiveCard(null); setLastReply(null);
     stopAudio();
     const timeout = setTimeout(() => controller.abort(), 22_000);
     let shownCard = createOriginalCard(text);
@@ -231,13 +232,13 @@ export default function SignBridgeDesktop() {
   }
 
   const hasKey = Boolean(apiKey.trim()) || serverConfigured === true;
-  const connectionLabel = verified ? "Gemini connected" : hasKey ? "Gemini key ready · not verified" : connectionError ? "Connection needs checking" : serverConfigured === null ? "Checking connection…" : "Original-text mode";
+  const connectionLabel = verified ? "Gemini connected" : apiKey.trim() ? "Session key ready · not verified" : hasKey ? "Gemini key ready · not verified" : connectionError ? "Connection needs checking" : serverConfigured === null ? "Checking connection…" : "Original-text mode";
 
   return (
     <div className="app-shell">
       <a className="skip-link" href="#staff-input">Skip to message input</a>
       <header className="app-header">
-        <div className="brand"><HeartHandshake size={30} strokeWidth={1.7} aria-hidden="true" /><div><span>SignBridge Live</span><small>Every conversation, a little clearer.</small></div></div>
+        <div className="brand"><HeartHandshake size={30} strokeWidth={1.7} aria-hidden="true" /><div><span>SignBridge Live</span><small>Clear messages at every counter</small></div></div>
         <div className="header-actions">
           <button className={`connection-button ${verified ? "connected" : ""}`} aria-expanded={showSettings} aria-controls="connection-settings" onClick={() => setShowSettings(value => !value)}><Settings2 size={17} aria-hidden="true" /><span>{connectionLabel}</span></button>
           {sessionId && <a className="button quiet display-link" href={`/display#${sessionId}`} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} aria-hidden="true" /><span>Open customer screen</span></a>}
@@ -245,10 +246,10 @@ export default function SignBridgeDesktop() {
           <button className="button quiet reset-button" onClick={() => clearConversation()}><RotateCcw size={16} aria-hidden="true" /><span>New conversation</span></button>
         </div>
       </header>
-      {showSettings && <section className="connection-settings" id="connection-settings" aria-labelledby="connection-title"><div><h2 id="connection-title"><KeyRound size={19} aria-hidden="true" />Connect Gemini</h2><p>{serverConfigured ? "A server key is configured. You can optionally use a different key for this session." : "Add a Gemini API key to organize messages. Without one, the app displays the complete original text."}</p><p className="privacy-note">Your key stays in memory in this staff tab and is sent only to this app’s server for Gemini requests. It is not saved or shared with the customer display.</p></div><form onSubmit={event => { event.preventDefault(); cancelRequest(); setApiKey(keyDraft.trim()); setVerified(false); setConnectionError(false); setError(""); setNotice(keyDraft.trim() ? "Key applied for this session. Send a message to test the Gemini connection." : "Session key removed. The app will use a server key if one is configured."); }}><label htmlFor="gemini-key">Gemini API key</label><div className="key-input-row"><input id="gemini-key" type="password" value={keyDraft} onChange={event => setKeyDraft(event.target.value)} autoComplete="off" spellCheck={false} maxLength={256} placeholder="Paste your API key" /><button className="button primary" type="submit">{keyDraft.trim() ? "Use key" : "Use server setting"}</button></div><span className="small-note">Applying a key does not verify it. A successful message will confirm the connection.</span></form><button className="icon-button close-settings" aria-label="Close connection settings" onClick={() => setShowSettings(false)}><X size={20} /></button></section>}
+      {showSettings && <section className="connection-settings" id="connection-settings" aria-labelledby="connection-title"><div><h2 id="connection-title"><KeyRound size={19} aria-hidden="true" />Connect Gemini</h2><p>{apiKey.trim() ? "A session key is active in this tab." : serverConfigured ? "A server key is configured. You can optionally use a different key for this session." : "Add a Gemini API key to organize messages. Without one, the app displays the complete original text."}</p><p className="privacy-note">Your key stays in memory in this staff tab and is sent only to this app’s server for Gemini requests. It is not saved or shared with the customer display.</p></div><form onSubmit={event => { event.preventDefault(); cancelRequest(); const nextKey = keyDraft.trim(); setApiKey(nextKey); setVerified(false); setConnectionError(false); setError(""); setNotice(""); setKeyFeedback(nextKey ? "Session key applied. Send a message to verify it." : "Session key removed. The app will use a server key if one is configured."); }}><label htmlFor="gemini-key">Gemini API key</label><div className="key-input-row"><input id="gemini-key" type="password" value={keyDraft} onChange={event => { setKeyDraft(event.target.value); setKeyFeedback(""); }} autoComplete="off" spellCheck={false} maxLength={256} placeholder="Paste your API key" /><button className="button primary" type="submit">{keyDraft.trim() ? "Apply key" : "Use server setting"}</button></div><span className="small-note">Applying a key does not verify it. Send a message to confirm the connection.</span>{keyFeedback && <p className="key-feedback" role="status">{keyFeedback}</p>}</form><button className="icon-button close-settings" aria-label="Close connection settings" onClick={() => setShowSettings(false)}><X size={20} /></button></section>}
       <main className="workspace">
         <section className="staff-panel" aria-labelledby="staff-heading">
-          <div className="staff-heading"><span className="section-label">For the staff</span><h1 id="staff-heading">Start a conversation</h1><p>Speak or type. The customer reads the message and replies.</p></div>
+          <div className="staff-heading"><span className="section-label">Staff view</span><h1 id="staff-heading">Start a conversation</h1><p>Type or speak your message. The customer can read it and reply.</p></div>
           <fieldset className="scenario-field"><legend>Where are you helping?</legend><div className="scenario-options">{settings.map(id => <button type="button" key={id} aria-pressed={selectedScenario === id} onClick={() => { if (id !== selectedScenario) clearConversation(id); }}>{SCENARIOS[id].name}</button>)}</div></fieldset>
           <form className="staff-message-form" onSubmit={event => { event.preventDefault(); void showMessage(); }}>
             <div className="input-label-row"><label htmlFor="staff-input">Your message to the customer</label><span>{staffInput.length.toLocaleString()} / 5,000</span></div>
@@ -262,7 +263,7 @@ export default function SignBridgeDesktop() {
           </form>
           <div className="message-feedback" aria-live="polite"><p>{notice}</p></div>
           {error && <div className="processing-warning" role="alert"><strong>Original message shown</strong><p>{error}</p><div><button className="text-button" onClick={() => setShowSettings(true)}>Connection settings</button><button className="text-button" disabled={isProcessing || !staffInput.trim()} onClick={() => void showMessage()}>Try again</button></div></div>}
-          {activeCard && <a className="mobile-customer-link" href="#customer-workspace">Go to customer message <ArrowRight size={16} aria-hidden="true" /></a>}
+          {activeCard && <a className="mobile-customer-link" href="#customer-workspace">View customer message and replies <ArrowRight size={16} aria-hidden="true" /></a>}
           {lastReply && <aside className="staff-reply" aria-live="polite"><span>Customer reply</span><p dir="auto">{lastReply.text}</p><small>{replyStatus[lastReply.status]}</small></aside>}
           <details className="sample-messages"><summary>Try an example <ChevronDown size={16} aria-hidden="true" /></summary><p>Sample text only. Choose one, check it, then press “Show message”.</p><div>{currentScenario.staffSamples.map(sample => <button key={sample.label} type="button" onClick={() => { setStaffInput(sample.text); setNotice("Example loaded. Check the message before sharing it."); inputRef.current?.focus(); }}><span>{sample.label}</span><small>{sample.text}</small></button>)}</div></details>
           <details className="exchange-history"><summary>Conversation <span>{history.length} {history.length === 1 ? "message" : "messages"}</span></summary>{history.length ? <div className="history-list" ref={logRef}>{history.map(entry => <div className={`history-entry history-${entry.speaker}`} key={entry.id}><div><strong>{entry.speaker === "staff" ? "Staff" : "Customer"}</strong><time>{entry.timestamp}</time></div><p dir="auto">{entry.text}</p>{entry.source && <small>{entry.source === "gemini" ? "Organized with Gemini" : "Original text · AI not used"}</small>}</div>)}</div> : <p className="small-note">No messages yet. Your conversation starts when you share a message.</p>}<p className="small-note">Up to 100 recent messages, kept only while this page is open. Start a new conversation to clear them.</p></details>
