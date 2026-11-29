@@ -1,47 +1,91 @@
 # SignBridge Live
 
-A two-way counter communication prototype for deaf and hard-of-hearing customers.
+SignBridge Live is a two-way counter communication tool for deaf and hard-of-hearing customers.
 
-## Run locally
+It gives staff a clear way to share instructions and gives customers quick, visible ways to respond.
 
-Requires Node.js 22 or later and npm.
+## What to evaluate
 
-1. Run `npm install` (install dependencies, rather than copying node_modules from another computer).
-2. Copy `.env.example` to `.env.local` and set `GEMINI_API_KEY`, or enter a key under Connection settings in the app. The model defaults to `gemini-2.5-flash`; `GEMINI_MODEL` can override it.
-3. Run `npm run dev` and open the local URL printed by Next.js.
-4. Run `npm run typecheck`, `npm test`, and `npm run build` before a demo. Run `npm start` to serve a successful production build.
+### 1. Clear staff messages
 
-The app uses system fonts. Builds do not need to download Google Fonts.
+Staff can type a message or use the microphone. With Gemini connected, the app organizes the message into readable steps and can highlight one important detail.
 
-## Two core features
+The app verifies the AI response against the original message. It rejects changed numbers, missing warnings, reordered instructions, and invented details.
 
-- Staff speech or text becomes a readable customer message. With Gemini connected, the message is organized into parts and a key detail can be highlighted. Every original word must be preserved in order. Changed quantities, missing warnings, invented details in the steps, and key values not quoted from the source are rejected.
-- The customer chooses a quick reply or writes their own. It is shown in the conversation and read aloud when browser speech synthesis is available and unmuted. Playback status reflects speech events; a failed playback remains visible as text.
+If Gemini is unavailable, the customer still sees the complete original message. The app never invents a price, dosage, waiting time, or counter number.
 
-AI topic labels and language detection can still be imperfect. The full original wording is always available. This is a communication tool, not a source of medical or financial advice. It does not translate or interpret sign language.
+### 2. Customer replies
 
-## A real customer window
+The customer can:
 
-Choose **Open customer screen**, then move that window to a second monitor. Both windows must stay open in the same browser profile and on the same origin. Messages, replies, mute state, and resets are synchronized in memory through a session-specific BroadcastChannel. No API key is shared with the customer window. This is not cross-device pairing. Browsers without BroadcastChannel can use the combined page.
+- Choose a quick reply.
+- Write a custom reply.
+- Hear the reply read aloud when browser speech is available.
+- Mute or replay the audio.
 
-## Honest offline behavior
+Reply text remains visible even when audio is unavailable.
 
-Without a key, or when a request times out or fails validation, the complete original message is shown with **AI not used**. The app never substitutes sample dosages, waiting times, prices, or counters. A configured key is labelled **not verified** until a real Gemini request succeeds. Connection setup is not a successful AI test.
+### 3. Separate customer screen
 
-Examples populate the input only; they do not create fictional conversation history or send anything automatically. New conversation clears the input, output, reply, and history and cancels pending work. Switching counter settings also starts a fresh conversation.
+Select **Open customer screen** to open a second display window. Keep both windows in the same browser profile and on the same computer. Messages, replies, mute state, and resets stay synchronized.
 
-## Browser features and privacy
+## Quick start
 
-Voice input depends on the browser's speech-recognition support, microphone permission, a secure context, and potentially the browser's online speech service. A transcript is editable and is not sent to Gemini until staff choose Show message. Text input remains available. Audible replies depend on browser/OS voices and output settings.
+Requires Node.js 22+ and npm.
 
-Conversations and a key entered in the UI are kept only in the staff tab's memory, not localStorage or a database. The app does not record or save audio. Submitted text is sent to this app's server and, when a key is configured, to Google's Gemini service. Provider retention and browser speech-service processing are outside this app. Do not put API keys in NEXT_PUBLIC variables or commit .env.local. The server does not log provider errors or message bodies.
+```bash
+npm install
+npm run dev
+```
 
-POST requests require JSON, have input bounds and an 18-second AI deadline, and are limited to 20 AI requests per client per minute and 100 per instance per minute. These in-memory limits are suitable for a small demo; a public multi-instance deployment needs a shared rate limiter, trustworthy proxy configuration, and appropriate access controls before exposing a paid server key.
+Open the local URL shown by Next.js.
 
-## Demo checklist
+Gemini is optional. To enable it, either:
 
-- Connect a valid Gemini key and send a new, unscripted message. Confirm **Gemini connected** and **Organized with Gemini**.
-- Try a price, a different dosage, a negation, an allergy warning, a queue number, and a different waiting time. Check all original words survive.
-- Try a quick reply, a custom reply, mute, replay, and the separate customer window.
-- Switch settings and clear the conversation during a pending request; old output must not return.
-- Check phone width and keyboard navigation. Verify microphone capture and audible replies on the actual demo device.
+1. Copy `.env.example` to `.env.local` and set `GEMINI_API_KEY`, or
+2. Open **Connect Gemini** in the app and enter a key for the current session.
+
+The app works in original-text mode without a key.
+
+## Suggested demo
+
+1. Choose **Clinic**, **Hawker**, or **Bank**.
+2. Enter a message containing a number, price, warning, or waiting time.
+3. Select **Show message** and read the customer view.
+4. Try a quick reply and a custom reply.
+5. Open the separate customer screen if a second monitor is available.
+6. Turn Gemini off or use an unavailable key to show the safe original-text fallback.
+
+Useful examples:
+
+```text
+Take 3 tablets once daily for 2 days. Do not take another dose today.
+```
+
+```text
+Please wait 45 minutes at Counter 9. Do not join the queue at Counter 2.
+```
+
+```text
+This curry mee contains prawns and peanuts. We cannot remove them.
+```
+
+## Verification
+
+Run the project checks before submission:
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+The automated suite covers card safety, original-word preservation, API fallback and rate limits, customer display synchronization, speech playback states, and malformed Gemini responses.
+
+## Important notes
+
+- Gemini organizes wording; it does not translate sign language or provide medical or financial advice.
+- Voice input depends on browser speech-recognition support and microphone permission.
+- Audible replies depend on browser and operating-system speech voices.
+- Conversations and session keys stay in memory in the staff tab. They are not saved to a database or local storage.
+- Do not commit `.env.local` or put an API key in a `NEXT_PUBLIC_` variable.
